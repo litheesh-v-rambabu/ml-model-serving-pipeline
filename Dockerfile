@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+WORKDIR /srv
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app ./app
+COPY data ./data
+COPY train.py .
+RUN python train.py
+EXPOSE 8000
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app.main:app"]
